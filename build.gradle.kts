@@ -107,6 +107,10 @@ dependencies {
 	testImplementation("org.springframework.amqp:spring-rabbit-test")
 	testImplementation("org.springframework.integration:spring-integration-test")
 	testImplementation("org.springframework.security:spring-security-test")
+	testImplementation("org.testcontainers:junit-jupiter")
+	testImplementation("org.testcontainers:mongodb")
+	testImplementation("org.mockito:mockito-inline:5.2.0")
+	testImplementation("io.mockk:mockk:1.13.8")
 
 	runtimeOnly("org.springframework.boot:spring-boot-properties-migrator")
 
