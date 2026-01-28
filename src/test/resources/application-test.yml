@@ -1,0 +1,52 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost/webhookie-test}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://test-issuer.example.com
+          jwk-set-uri: https://test-issuer.example.com/.well-known/jwks.json
+          jws-algorithm: RS256
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  main:
+    allow-bean-definition-overriding: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+
+webhookie:
+  subscription:
+    retry:
+      max-retry: 3
+      initial-interval: 1
+      multiplier: 2
+  security:
+    audience: test-account
+    client-id: test-client
+    groups:
+      jwk-json-path: $.groups
+    entity:
+      jwk-json-path: $.entity
+    roles:
+      jwk-json-path: $.realm_access.roles
+      auto-assign-consumer: true
+    no-auth:
+      pathMatchers:
+        OPTIONS: /**
+        GET: /manage/health/**
+    oauth2:
+      authorization-uri: /protocol/openid-connect/auth
+      token-uri: /protocol/openid-connect/token
+      token-name: access_token
+
+mongodb:
+  encrypt:
+    keys:
+      - version: 1
+        key: hqHKBLV83LpCqzKpf8OvutbCs+O5wX5BPu3btWpEvXA=
